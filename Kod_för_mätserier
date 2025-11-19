@@ -1,0 +1,45 @@
+import numpy as np
+
+#Mätvärden på cylindern
+h = np.array([41, 41, 41, 41]) #Höjden av cylindern i mm
+d = np.array([26, 21, 27, 26]) #Diametern av cylindern i mm
+n = len(d)
+
+medel_d = np.mean(d)
+medel_h = np.mean(h)
+
+#Volymen
+medel_V = (np.pi/4)*medel_h*(medel_d**2)
+print("Medelvärdesvolymen är", medel_V)
+V = 61.97/(2.7*10**-3)
+print("Volymen är", V)
+
+
+#Standardosäkerhet
+standard_d = np.std(d)*np.sqrt(n/(n-1))
+print("Standardosäkerheten för diametern är", standard_d)
+standard_h = np.std(h)*np.sqrt(n/(n-1))
+print("Standardosäkerheten för höjden är",standard_h)
+
+#Medelvärdesosäkerhet
+osäkerhet_d = np.std(d)/np.sqrt(n-1)
+print("Medelvärdesosäkerheten för diametern är", osäkerhet_d)
+osäkerhet_h = np.std(h)/np.sqrt(n-1)
+print("Medelvärdesosäkerheten för höjden är", osäkerhet_h)
+
+#Utvigdad mätosäkerhet
+u_extended_d = 1.20*osäkerhet_d
+print("Utvigdad mätosäkerhetr för diametern är", u_extended_d)
+u_extended_h = 1.20*osäkerhet_h
+print("Utvigdad mätosäkerhetr för höjden är",u_extended_h)
+
+#Kombinderad mätoskäkerhet
+u_skjutmatt = 0.1/(2*np.sqrt(6))
+u_total_d = np.sqrt(u_extended_d**2+2*u_skjutmatt**2)
+print("Kombinerad mätosäkerhet för diametern är", u_total_d)
+u_total_h = np.sqrt(u_extended_h**2+2*u_skjutmatt**2)
+print("Kombinerad mätosäkerhet för höjden är", u_total_h)
+
+#Volymens mätosäkerhet (fortplantningsformeln)
+u_V = medel_V*np.sqrt((2*u_total_d/medel_d)**2 + (u_total_h/medel_h)**2)
+print("Volymens mätosäkerhet är", u_V)
