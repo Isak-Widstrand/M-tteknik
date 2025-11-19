@@ -1,0 +1,55 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import numpy.linalg as la
+x = np.array([1, 2, 3, 4, 5, 6])  # Sträcka i m
+y = np.array([1.09, 2.27, 3.68, 4.89, 5.98, 7.29])  # Tid in s
+
+# Återkommande intervall (Uppgist 2)
+T = (y[3:6] - y[0:3])/3
+mT = np.mean(T)
+uT = uT = np.std(T, ddof=1) / np.sqrt(len(T))
+uT_av = 0.01/(2*np.sqrt(3))
+uT_tot = np.sqrt(uT**2 + uT_av**3)
+print("Det återkommande intervallet är", T)
+print("Medelvärdet för det återkommande intervallen är", mT)
+print("Medelvärdet på mätosäkerheten för det återkommande intervallet är", uT)
+print("Medelvärdet på avlänsningsosäkerhet är", uT_av)
+print("Den kombinerade mätosäkerheten är", uT_tot)
+
+# Plotning av återkommande intervallet (Uppgift 3)
+p = np.polyfit(x, y, 1)
+f = p[0]*x + p[1]
+plt.plot(x, y, "*")
+plt.plot(x, f, "-")
+plt.xlabel('Antal utslag')
+plt.ylabel('Tid (s)')
+plt.legend(['Data', 'Fit'])
+plt.show()
+print(p)
+
+# Mer plotning men med matriser (Uppgift 4)
+G = np.array([[sum(np.power(x, 2)), sum(x)], [sum(x), np.size(y)]])
+h = np.array([[sum(np.multiply(x, y))], [sum(y)]])
+invG = la.inv(G)
+a = invG.dot(h)
+f = a[0]*x + a[1]
+S = sum(np.power(f-y, 2))
+u = np.sqrt(np.diag(invG)*S/(np.size(x)-np.size(a)))
+plt.plot(x, y, 'ko')
+plt.plot(x, f, 'b')
+plt.xlabel('Antal utslag')
+plt.ylabel('Tid (s) ')
+plt.legend(['Data', 'Fit'])
+plt.show()
+print()
+print("Parametrarnas mätosäkerheter är", u)
+
+# Beräkna pendeltidens medelvärdet (Uppgift 5)
+x_5 = np.array([2.7, 2.8, 2.9, 3.0, 3.1]) #Pendeltiden
+y_5 = np.array([4, 28, 43, 15, 6]) #Antal studenter
+
+T_medel = np.average(x_5, weights=y_5) #Funktion som räknar utmedelvärdet för alla studenter
+print("Medelvärdet från alla studenter är", T_medel)
+
+u_T_medel = uT = np.std(T, ddof=1) / np.sqrt(len(T))
+#Inte färdig kod
